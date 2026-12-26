@@ -72,14 +72,17 @@ if (cv) {
   // 00 data mapping
   S[0] = (p, a) => {
     const cx = W / 2, cy = H / 2, r = rnd(11);
-    lab('TRANSPOSON CALLS', cx - 150, 34, INK3, 'center');
-    lab('UNIPROT ACCESSIONS', cx + 150, 34, INK3, 'center');
+    const sp = Math.min(150, W * 0.29);
+    lab(W < 480 ? 'Tn CALLS' : 'TRANSPOSON CALLS', cx - sp, 34, INK3, 'center');
+    lab(W < 480 ? 'UNIPROT' : 'UNIPROT ACCESSIONS', cx + sp, 34, INK3, 'center');
     lab('JOINED COHORT', cx, H - 26, INK, 'center', MONO2);
     for (let i = 0; i < 58; i++) {
       const t = clamp01(p * 1.6 - (i / 58) * .5);
-      const sx = i % 2 ? cx + 150 : cx - 150;
+      const sx = i % 2 ? cx + sp : cx - sp;
       const sy = 54 + (i % 29) * ((H - 110) / 29);
-      const ey = cy - 60 + (i / 58) * 120, ex = cx;
+      const spread = Math.min(120, H * .4);
+      const ey = cy - spread / 2 + (i / 58) * spread;
+      const ex = cx + ((i * 37) % 11 - 5) * 3.2;   // a cohort, not a hairline
       const x = sx + (ex - sx) * ease(t), y = sy + (ey - sy) * ease(t);
       const ess = r() < .194;
       dot(x, y, t > .96 && ess ? 2.6 : 1.9, t > .96 ? (ess ? RED : INK) : INK4);
@@ -162,7 +165,7 @@ if (cv) {
   S[4] = (p, a) => {
     lab('ESM-2 · MEAN-POOLED RESIDUE REPRESENTATIONS', 28, 28);
     const r = rnd(77), cx = W / 2;
-    const leftX = 70, rightX = W - 90;
+    const leftX = Math.max(52, W * .17), rightX = W - Math.max(60, W * .2);
     lab('640 dimensions', leftX, H - 26, INK3, 'center');
     lab('128 dimensions', rightX, H - 26, INK3, 'center');
     for (let i = 0; i < 128; i++) {
@@ -248,21 +251,23 @@ if (cv) {
   // 08 ensembling
   S[8] = (p, a) => {
     lab('LOGISTIC STACKING AND WEIGHTED AVERAGE', 28, 28);
-    const cx = W - 130, cy = H / 2;
+    const narrow = W < 540;
+    const cx = W - (narrow ? 84 : 130), cy = H / 2;
+    const lx = narrow ? 24 : 70;
     DATA.models.filter(m => !m.head).forEach((m, i, arr) => {
       const sy = 62 + i * ((H - 120) / (arr.length - 1));
       const t = ease(clamp01(p * 1.5 - i * .07));
-      line(70, sy, 70 + (cx - 70) * t, sy + (cy - sy) * t, i === 0 ? RED : INK4, i === 0 ? 1.6 : 1);
-      lab(m.n.toUpperCase(), 62, sy, INK2, 'right');
-      dot(70, sy, 2.4, INK);
+      line(lx, sy, lx + (cx - lx) * t, sy + (cy - sy) * t, i === 0 ? RED : INK4, i === 0 ? 1.6 : 1);
+      if (!narrow) lab(m.n.toUpperCase(), lx - 8, sy, INK2, 'right');
+      dot(lx, sy, 2.4, INK);
     });
     if (p > .55) {
       const pulse = 1 + Math.sin(a * 2.4) * .05;
       ctx.beginPath(); ctx.arc(cx, cy, 24 * pulse, 0, 6.2832);
       ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.stroke();
       dot(cx, cy, 4, RED);
-      lab('0.7802', cx + 34, cy - 8, INK, 'left', MONO2);
-      lab('ROC-AUC', cx + 34, cy + 8, INK3, 'left');
+      lab('0.7802', cx, cy - 40, INK, 'center', MONO2);
+      lab('ROC-AUC', cx, cy - 26, INK3, 'center');
     }
     lab('Stacking 0.7802 · WAEM 0.7800', 28, H - 24, INK2, 'left', MONO2);
   };

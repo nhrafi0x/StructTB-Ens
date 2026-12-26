@@ -123,7 +123,7 @@ if (cv) {
   /* ---- interaction ---- */
   const ray = new THREE.Raycaster(); ray.params.Points.threshold = 1.5;
   const ptr = new THREE.Vector2(-9, -9);
-  let hover = -1, drag = false, lastX = 0, spinOff = 0, tiltOff = 0;
+  let hover = -1, drag = false, lastX = 0, spinOff = 0, tiltOff = 0, baseY = 86;
 
   const host = cv.parentElement;
   host.addEventListener('pointermove', e => {
@@ -141,7 +141,13 @@ if (cv) {
   const resize = () => {
     const w = cv.clientWidth, h = cv.clientHeight;
     if (!w || !h) return;
-    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h;
+    const k = w < 620 ? 1.34 : 1;               // pull back on phones
+    baseY = 86 * k;
+    cam.position.set(0, baseY, 148 * k);
+    cam.lookAt(0, 6, 0);
+    cam.updateProjectionMatrix();
     mat.uniforms.uPx.value = renderer.getPixelRatio();
   };
   new ResizeObserver(resize).observe(host); resize();
@@ -177,7 +183,7 @@ if (cv) {
     root.rotation.y = spinOff;
     const grow = Math.min(1, age / 1.6);
     root.scale.setScalar(0.86 + 0.14 * grow);
-    cam.position.y = 86 - Math.sin(age * .25) * 7;
+    cam.position.y = baseY - Math.sin(age * .25) * 7;
     cam.lookAt(0, 6, 0);
     pick();
     renderer.render(scene, cam);

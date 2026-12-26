@@ -66,15 +66,9 @@ table($('#homologyTbl'),
 );
 
 /* ===================== ENVIRONMENT ===================== */
-table($('#envTbl'), ['Component', 'Specification', 'Component', 'Specification'],
-  (() => {
-    const e = DATA.env, half = Math.ceil(e.length / 2), out = [];
-    for (let i = 0; i < half; i++) {
-      const a = e[i], b = e[i + half];
-      out.push(`<tr><td>${a[0]}</td><td class="n">${a[1]}</td><td>${b ? b[0] : ''}</td><td class="n">${b ? b[1] : ''}</td></tr>`);
-    }
-    return out;
-  })()
+/* two columns, so it stays readable at any width */
+table($('#envTbl'), ['Component', 'Specification'],
+  DATA.env.map(([k, v]) => `<tr><td>${k}</td><td class="n">${v}</td></tr>`)
 );
 
 /* ===================== MODELS ===================== */
@@ -256,6 +250,16 @@ $$('[data-preset]').forEach(b => b.addEventListener('click', () => {
   render();
 }));
 
+/* mark the tables that actually overflow, so only those show a swipe hint */
+function markOverflow() {
+  $$('.scroll-x').forEach(el => el.classList.toggle('ovf', el.scrollWidth - el.clientWidth > 4));
+}
+addEventListener('resize', markOverflow, { passive: true });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(markOverflow);
+requestAnimationFrame(() => requestAnimationFrame(markOverflow));
+setTimeout(markOverflow, 400);
+
 render();
+markOverflow();
 watch();
 export { watch, $, $$, fmt, n };

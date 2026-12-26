@@ -151,7 +151,12 @@ if (cv) {
   const resize = () => {
     const w = cv.clientWidth, h = cv.clientHeight;
     if (!w || !h) return;
-    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h;
+    // pull back on narrow or short viewports so the globule and the ligand both fit
+    cam.position.z = 118 * Math.max(1, Math.min(1.5, 1.35 / Math.min(1, w / 560)) ) / (w / h < 1 ? 0.88 : 1);
+    cam.position.z = Math.min(210, Math.max(112, cam.position.z));
+    cam.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(cv.parentElement); resize();
 

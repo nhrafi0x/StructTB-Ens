@@ -43,13 +43,12 @@
 
 <!-- ====================== HERO ====================== -->
 <section class="fhero">
-  <canvas id="futureCanvas" aria-hidden="true"></canvas>
+  <div class="struct-mini" id="futureStruct" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="lab red">Direction &middot; 2026 &rarr; 2031</p>
+    <p class="lab red">The direction of this work</p>
     <h1 style="margin:18px 0 0;text-transform:uppercase">Where this<br>is going</h1>
-    <p class="lede" style="margin-top:26px;max-width:58ch">A +0.0106 increment that does not clear its own significance
-    threshold is not a destination. It is a measurement &mdash; of how much a predicted structure adds once homology is
-    controlled and nothing is allowed to leak. The direction this points in is the part that matters.</p>
+    <p class="lede" style="margin-top:26px;max-width:52ch">Structure is now free for every protein on Earth. The open
+    question is what it is worth &mdash; and who it reaches.</p>
     <div class="glyphbar" aria-hidden="true">
       <i style="animation-delay:0s"></i><i style="animation-delay:.12s"></i><i style="animation-delay:.24s"></i>
       <i style="animation-delay:.36s"></i><i style="animation-delay:.48s"></i><i style="animation-delay:.6s"></i>
@@ -67,9 +66,8 @@
     <div class="shead rv">
       <span class="idx">01</span>
       <div class="body">
-        <h2>Live timeline</h2>
-        <p class="lede">What is finished, what is running now, and what is queued. The marked phase is the one in
-        progress as of December 2026.</p>
+        <h2>The trajectory</h2>
+        <p class="lede">Where this line of work came from, where it actually stands, and what has to happen next.</p>
       </div>
     </div>
     <div class="tl rv" id="tl"></div>
@@ -82,18 +80,16 @@
     <div class="shead rv">
       <span class="idx">02</span>
       <div class="body">
-        <h2>The scientific direction</h2>
-        <p class="lede">Four axes. Each one is a specific technical move, not an aspiration, and each one addresses a
-        named limitation of the present work.</p>
+        <h2>Four moves</h2>
+        <p class="lede">Each one is a specific technical step, and each one fixes a named limitation.</p>
       </div>
     </div>
     <div class="axis rv">
       <div>
         <span class="ai">AXIS 01</span>
         <h3>From summarised geometry to reasoned geometry</h3>
-        <p>The present model flattens a structure into 32 numbers: radius of gyration, pLDDT summaries, surface ratios,
-        pocket scores. A graph neural network over the residue contact map, or an SE(3)-equivariant encoder, reads the
-        fold itself. That is where the structural increment should stop being +0.01.</p>
+        <p>Thirty-two numbers cannot hold a fold. A graph network over the residue contact map reads the geometry
+        itself.</p>
         <ul>
           <li>Residue contact graphs in place of global descriptors</li>
           <li>Equivariant encoders that respect rotation and translation</li>
@@ -104,9 +100,7 @@
       <div>
         <span class="ai">AXIS 02</span>
         <h3>From one condition to many</h3>
-        <p>Essentiality here means essential under standard laboratory growth, from a single transposon screen. The
-        clinically relevant question is conditional: essential inside a macrophage, under hypoxia, under drug pressure,
-        in a persister state. Those are different label sets and different answers.</p>
+        <p>Essential in a flask is not essential in a patient. Conditional screens turn one label into many.</p>
         <ul>
           <li>Condition-specific label sets as multi-task targets</li>
           <li>Macrophage, hypoxia and nutrient-starvation screens</li>
@@ -117,9 +111,7 @@
       <div>
         <span class="ai">AXIS 03</span>
         <h3>From two organisms to a transferable prior</h3>
-        <p><em>P. aeruginosa</em> showed the same direction with a stronger effect. Ten organisms would show whether the
-        structural prior is general or whether it is two coincidences. A model trained across species and tested on a
-        held-out species is the real test.</p>
+        <p>Two organisms agreeing is suggestive. Ten, with one held out, is a test.</p>
         <ul>
           <li>Leave-one-organism-out evaluation</li>
           <li>Prevalence-aware calibration across species</li>
@@ -162,10 +154,9 @@
     <div class="shead rv">
       <span class="idx">03</span>
       <div class="body">
-        <h2>Influence and acceleration</h2>
-        <p class="lede">This thesis is downstream of two things that did not exist a decade ago: a structure predictor
-        accurate enough to trust at proteome scale, and a protein language model whose embeddings carry more signal than
-        hand-designed descriptors. Both are visible in the results, and both cut in more than one direction.</p>
+        <h2>What AI changed</h2>
+        <p class="lede">Two things that did not exist a decade ago: a structure predictor you can trust at proteome
+        scale, and a language model whose embeddings beat hand-designed descriptors. Both cut more than one way.</p>
       </div>
     </div>
 
@@ -218,9 +209,8 @@
     <div class="shead rv">
       <span class="idx">04</span>
       <div class="body">
-        <h2>Real-world impact</h2>
-        <p class="lede">The reason this organism and not another. Figures are WHO's, from the Global Tuberculosis Report
-        2026, covering 2025.</p>
+        <h2>Why this organism</h2>
+        <p class="lede">WHO, Global Tuberculosis Report 2026, covering 2025.</p>
       </div>
     </div>
     <div class="impact rv" id="impactGrid"></div>
@@ -232,10 +222,8 @@
       <div>
         <p class="lab">The chain this sits in</p>
         <h3 style="margin:12px 0 14px">Target to medicine, and where a ranking actually helps</h3>
-        <p>A ranked list does not cure anyone. It shortens one step of a long chain: deciding which of 3,991 proteins to
-        spend a knockdown experiment on. At 0.80 precision in the top fifty against a 0.194 base rate, four of every five
-        chosen targets are genuinely essential instead of one in five. That is a 4.1-fold better use of the first
-        experiment, and nothing more than that.</p>
+        <p>A ranked list cures nobody. It shortens one step: which of 3,991 proteins to spend the first knockdown on.
+        Four in five instead of one in five. A 4.1-fold better first experiment, and nothing more.</p>
         <div class="kv" style="margin-top:22px">
           <dt>Step it touches</dt><dd>Target identification and prioritisation</dd>
           <dt>Steps it does not</dt><dd>Hit discovery, lead optimisation, toxicology, trials</dd>
@@ -246,13 +234,9 @@
       <div>
         <p class="lab">Why structure matters clinically</p>
         <h3 style="margin:12px 0 14px">Resistance is a structural event</h3>
-        <p>Rifampicin fails because of point mutations in <em>rpoB</em>'s binding pocket. Isoniazid fails because
-        <em>katG</em> stops activating it. These are geometry and chemistry, not sequence statistics. A framework that
-        already reads pocket druggability and surface accessibility is pointed at the right kind of question &mdash;
-        which essential proteins have a pocket a molecule can occupy, and which of those pockets can tolerate a
-        resistance mutation without losing function.</p>
-        <p style="margin-top:16px">The model's own sanity check supports that framing: direct drug targets rank high,
-        and prodrug-activating enzymes, whose loss causes resistance rather than death, correctly do not.</p>
+        <p>Rifampicin fails because of point mutations in <em>rpoB</em>'s pocket. Isoniazid fails because
+        <em>katG</em> stops activating it. That is geometry and chemistry, not sequence statistics &mdash; which is
+        exactly what a structure-aware model is pointed at.</p>
       </div>
     </div>
   </div>
@@ -265,7 +249,7 @@
       <span class="idx">05</span>
       <div class="body">
         <h2>The honest ceiling</h2>
-        <p class="lede">Every direction on this page is conditional on things this work has not yet established.</p>
+        <p class="lede">Everything above is conditional on things not yet established.</p>
       </div>
     </div>
     <div class="cols c2 rv">
@@ -288,10 +272,9 @@
     <div class="rv" style="margin-top:clamp(36px,4.5vw,64px);border:1px solid var(--ink);padding:clamp(24px,3.5vw,48px);background:var(--surface)">
       <p class="lab red">Closing</p>
       <h2 style="margin:16px 0 18px;max-width:22ch">A result you can check beats a result you can quote.</h2>
-      <p class="lede">The literature on this problem reports AUCs of 0.90 and above, mostly without homology control.
-      This work reports 0.7802 with it, prices the difference at 0.0034, publishes a module that failed its external
-      validation, and states that its headline contrast did not reach significance under the corrected test. That is
-      the contribution worth defending.</p>
+      <p class="lede">The literature reports AUCs above 0.90, mostly without homology control. This reports 0.7802
+      with it, prices the difference, publishes a module that failed, and says plainly that the headline contrast did
+      not reach significance.</p>
       <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap">
         <a class="back" href="index.html" style="padding:11px 18px"><span aria-hidden="true">&larr;</span> Back to the study</a>
         <a class="back" href="index.html#ranking" style="padding:11px 18px">The ranked list <span aria-hidden="true">&rarr;</span></a>
@@ -311,10 +294,6 @@
   </div>
 </footer>
 
-<script type="importmap">
-{"imports":{"three":"./js/vendor/three.module.min.js"}}
-</script>
 <script type="module" src="js/future.js"></script>
-<script type="module" src="js/protein.js"></script>
 </body>
 </html>

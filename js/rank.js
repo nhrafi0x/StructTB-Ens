@@ -3,11 +3,12 @@
    Anchored on the measured scores and ranks reported in the thesis;
    the curve between anchors is interpolated and labelled as such.
    ============================================================ */
-import * as THREE from 'three';
 import { DATA } from './data.js';
 
-const cv = document.getElementById('rankCanvas');
-if (cv) {
+export async function initRank() {
+  const THREE = await import('./vendor/three.module.min.js');
+  const cv = document.getElementById('rankCanvas');
+  if (!cv) return;
   const tip = document.getElementById('rankTip');
   const hud = document.getElementById('rankHud');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

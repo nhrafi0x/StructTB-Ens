@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>StructTB-Ens — Structure-Informed Essential Gene Prediction in M. tuberculosis</title>
-<meta name="description" content="StructTB-Ens: a structure-informed, label-noise-aware ensemble framework for predicting essential genes in Mycobacterium tuberculosis. AlphaFold2 geometry, ESM-2 embeddings, 727 features, cluster-aware validation.">
+<title>StructTB-Ens — Essential gene prediction in M. tuberculosis</title>
+<meta name="description" content="Which proteins can tuberculosis not live without? A structure-informed, label-noise-aware ensemble over 3,991 AlphaFold structures. Explore the real structures in 3D.">
 <meta name="author" content="Tashpia Afroz Nijhum">
 <meta name="theme-color" content="#F4F4F2">
 <meta property="og:title" content="StructTB-Ens">
-<meta property="og:description" content="Structure-informed, label-noise-aware ensemble prediction of essential genes in M. tuberculosis.">
+<meta property="og:description" content="Structure-informed essential gene prediction in M. tuberculosis — explore the real AlphaFold structures in 3D.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,19 +30,16 @@
         <circle cx="2.2" cy="14.8" r="1.5" fill="#0D0D0D"/><circle cx="8.5" cy="14.8" r="1.5" fill="#0D0D0D"/>
         <circle cx="14.8" cy="14.8" r="1.5" fill="#0D0D0D"/>
       </svg>
-      <b>StructTB-Ens</b>
-      <span class="tag">DIU · SWE</span>
+      <b>StructTB-Ens</b><span class="tag">DIU · SWE</span>
     </a>
     <nav class="links">
+      <a href="#explore" class="hide-s">Explore</a>
       <a href="#pipeline" class="hide-s">Pipeline</a>
-      <a href="#simulator">Simulator</a>
-      <a href="#results" class="hide-s">Results</a>
+      <a href="#simulator" class="hide-s">Simulator</a>
       <a href="#ranking" class="hide-s">Ranking</a>
-      <a href="#dock" class="hide-s">Docking</a>
       <a class="fx" href="future.html" aria-label="Open the Future page">
         <span class="fx-dot" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="fx-t">Future</span>
-        <span class="fx-ar" aria-hidden="true">&rarr;</span>
+        <span class="fx-t">Future</span><span class="fx-ar" aria-hidden="true">&rarr;</span>
       </a>
     </nav>
   </div>
@@ -50,19 +47,18 @@
 
 <main id="top">
 
-<!-- ====================== HERO ====================== -->
+<!-- HERO -->
 <section class="hero">
-  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="struct-mini" id="heroStruct" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-top">
       <p class="lab red">Thesis &middot; Daffodil International University &middot; December 2026</p>
       <h1>Struct<br>TB&#8209;Ens</h1>
-      <p class="thin">A structure-informed, label-noise-aware ensemble for predicting essential genes in
-        <em>Mycobacterium tuberculosis</em>.</p>
+      <p class="thin">Which proteins can tuberculosis not live without? This ranks all 3,991 of them
+        from predicted structure.</p>
       <div class="hero-meta">
         <span>Tashpia Afroz Nijhum</span>
         <span>Supervisor&nbsp;&middot; Dr.&nbsp;S.&nbsp;M.&nbsp;Hasan Mahmud</span>
-        <span>Dept. of Software Engineering</span>
       </div>
       <div class="glyphbar" aria-hidden="true">
         <i style="animation-delay:0s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.2s"></i>
@@ -70,7 +66,6 @@
         <i style="animation-delay:.6s"></i><i style="animation-delay:.7s"></i><i style="animation-delay:.8s"></i>
         <i style="animation-delay:.9s"></i><i style="animation-delay:1s"></i><i style="animation-delay:1.1s"></i>
         <i style="animation-delay:1.2s"></i><i style="animation-delay:1.3s"></i><i style="animation-delay:1.4s"></i>
-        <i style="animation-delay:1.5s"></i><i style="animation-delay:1.6s"></i><i style="animation-delay:1.7s"></i>
       </div>
     </div>
     <div class="hero-stats" id="heroStats"></div>
@@ -78,79 +73,133 @@
   <div class="scroll-cue" aria-hidden="true"><span class="lab">Scroll</span><span class="bar"></span></div>
 </section>
 
-<!-- ====================== 01 PROBLEM ====================== -->
-<section id="problem">
+<!-- 01 EXPLORE -->
+<section id="explore">
   <div class="wrap">
     <div class="shead rv">
       <span class="idx">01</span>
       <div class="body">
-        <h2>The gene you cannot delete</h2>
-        <p class="lede">A gene is essential when the organism cannot survive without it. Those genes are the natural
-        places a drug can strike. Finding them in the laboratory takes transposon mutagenesis, sequencing and months of
-        work per organism &mdash; and the resulting calls disagree with each other.</p>
+        <h2>Explore the targets</h2>
+        <p class="lede">Six real structures. Drag to rotate, pinch to zoom, tap to change what you see.
+        Three of them come with the actual drug bound.</p>
       </div>
     </div>
-    <div class="cols c3 rv">
-      <div class="stat"><div class="v">3,991</div><div class="k">Proteins in H37Rv</div>
-        <div class="d">AlphaFold2 predicted structures for the reference proteome of <em>M. tuberculosis</em> H37Rv.</div></div>
-      <div class="stat"><div class="v">613</div><div class="k">Labelled essential</div>
-        <div class="d">Transposon calls mapped from Sassetti et al. (2003) onto UniProt accessions.</div></div>
-      <div class="stat"><div class="v">0.194</div><div class="k">Class prevalence</div>
-        <div class="d">One in five labelled proteins is essential. Accuracy is a misleading metric here.</div></div>
-    </div>
-    <div class="rv" style="margin-top:1px">
-      <div class="call soft">
-        <h3>What this work asks</h3>
-        <p>Does three-dimensional structure, predicted by AlphaFold2, tell us anything about essentiality that the
-        amino-acid sequence does not already tell us? The question is posed as a pre-registered paired contrast between
-        nested feature sets, measured under homology-controlled cross-validation, and reported whether or not it
-        succeeds.</p>
+
+    <div class="sv rv legend-on" id="sv">
+      <div class="sv-stage">
+        <div id="svStage"></div>
+        <div class="sv-id">
+          <div class="g" id="svGene">rpoB</div>
+          <div class="r" id="svRv">Rv0667 &middot; P9WGY9</div>
+        </div>
+        <div class="sv-legend">
+          <span><i style="background:#0053D6"></i>Very high</span>
+          <span><i style="background:#65CBF3"></i>Confident</span>
+          <span><i style="background:#FFDB13"></i>Low</span>
+          <span><i style="background:#FF7D45"></i>Very low</span>
+        </div>
+        <div class="sv-hint">Drag to rotate &middot; scroll to zoom</div>
+        <div class="sv-load"><span>Loading structure</span></div>
+      </div>
+
+      <div class="sv-side">
+        <p class="lab">Protein</p>
+        <div id="svTabs"></div>
+
+        <div class="sv-row">
+          <p class="lab">View</p>
+          <div class="sv-btns">
+            <button class="svb on" data-view="model" type="button">Predicted</button>
+            <button class="svb" data-view="complex" type="button">Drug bound</button>
+            <button class="svb" data-view="pocket" type="button">Pocket</button>
+          </div>
+          <p class="sv-cx" id="svCx">&nbsp;</p>
+        </div>
+
+        <div class="sv-row">
+          <p class="lab">Representation</p>
+          <div class="sv-btns">
+            <button class="svb on" data-kind="cartoon" type="button">Cartoon</button>
+            <button class="svb" data-kind="trace" type="button">Trace</button>
+            <button class="svb" data-kind="surface" type="button">Surface</button>
+          </div>
+        </div>
+
+        <div class="sv-row">
+          <p class="lab">Colour</p>
+          <div class="sv-btns">
+            <button class="svb on" data-mode="confidence" type="button">Confidence</button>
+            <button class="svb" data-mode="chainbow" type="button">N &rarr; C</button>
+            <button class="svb" data-mode="ss" type="button">Structure</button>
+            <button class="svb" data-mode="mono" type="button">Mono</button>
+          </div>
+        </div>
+
+        <div class="sv-row">
+          <div class="sv-btns">
+            <button class="svb on" data-act="spin" type="button">Spinning</button>
+            <button class="svb" data-act="reset" type="button">Reset view</button>
+          </div>
+        </div>
+
+        <div class="sv-read">
+          <div class="row"><span class="k">Rank of 3,991</span><span class="v" id="svRank">8</span></div>
+          <div class="row"><span class="k">Essentiality score</span><span class="v" id="svScore">0.9885</span></div>
+          <div class="row"><span class="k">Residues</span><span class="v" id="svRes">1,178</span></div>
+          <div class="row"><span class="k">Mean pLDDT</span><span class="v" id="svPlddt">91.1</span></div>
+          <div class="row"><span class="k">Label</span><span class="v" id="svLabel">Essential</span></div>
+          <div class="row"><span class="k">Drug</span><span class="v" id="svDrug">Rifampicin</span></div>
+          <div class="row"><span class="k">Pocket druggability</span><span class="v acc" id="svPocket">0.279</span></div>
+          <div class="pbar"><i id="svPocketBar" style="width:27.9%"></i></div>
+          <p class="note" style="margin-top:14px" id="svNote">The first-line drug target. Ranked 8th of 3,991.</p>
+        </div>
       </div>
     </div>
+
+    <p class="note rv" style="max-width:80ch"><strong>Predicted</strong> is AlphaFold DB v6, proteome UP000001584 —
+    the release the framework consumed. <strong>Drug bound</strong> and <strong>Pocket</strong> are experimental
+    structures from the PDB (<a href="https://www.rcsb.org/structure/5UHC" target="_blank" rel="noopener" style="color:var(--accent)">5UHC</a>,
+    <a href="https://www.rcsb.org/structure/1ZID" target="_blank" rel="noopener" style="color:var(--accent)">1ZID</a>,
+    <a href="https://www.rcsb.org/structure/4NCR" target="_blank" rel="noopener" style="color:var(--accent)">4NCR</a>) —
+    solved by crystallography, not docked here. The pocket is every residue with an atom within 5 Å of the drug,
+    computed in your browser. Rendered with <a href="https://3dmol.csb.pitt.edu/" target="_blank" rel="noopener"
+    style="color:var(--accent)">3Dmol.js</a>.</p>
   </div>
 </section>
 
-<!-- ====================== 02 DATA ====================== -->
+<!-- 02 COHORT -->
 <section id="data">
   <div class="wrap">
     <div class="shead rv">
       <span class="idx">02</span>
       <div class="body">
         <h2>Cohort</h2>
-        <p class="lede">Every structure was parsed, every sequence clustered, every fold drawn so that no cluster appears
-        in both training and test. The cost of that discipline was measured rather than assumed.</p>
+        <p class="lede">Folds drawn over sequence clusters, never over proteins, so a near-duplicate cannot leak
+        from training into test.</p>
       </div>
     </div>
     <div class="cols c4 rv" id="cohortStats"></div>
     <div class="cols c2 rv" style="margin-top:1px">
       <div>
-        <p class="lab">Homology control</p>
-        <h3 style="margin:12px 0 10px">CD-HIT at 40% identity</h3>
-        <p>Sequences were clustered at 40, 60 and 80 per cent identity. Folds were drawn over clusters, not proteins, so
-        a near-duplicate cannot leak from train to test. Random partitioning was executed in parallel purely to price the
-        difference.</p>
-        <div class="scroll-x" style="margin-top:20px"><table class="tbl" id="homologyTbl"></table></div>
+        <p class="lab">Cost of homology control</p>
+        <div class="scroll-x" style="margin-top:14px"><table class="tbl" id="homologyTbl"></table></div>
       </div>
       <div>
-        <p class="lab">Environment</p>
-        <h3 style="margin:12px 0 10px">Two cores, no GPU</h3>
-        <p>The entire pipeline &mdash; structure parsing, pocket detection, ESM-2 embedding, 5&nbsp;&times;&nbsp;5
-        cross-validated training of six learners and two ensemble heads &mdash; ran on a CPU-only machine.</p>
-        <div class="scroll-x" style="margin-top:20px"><table class="tbl" id="envTbl"></table></div>
+        <p class="lab">Environment &mdash; two cores, no GPU</p>
+        <div class="scroll-x" style="margin-top:14px"><table class="tbl" id="envTbl"></table></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ====================== 03 PIPELINE ====================== -->
+<!-- 03 PIPELINE -->
 <section id="pipeline">
   <div class="wrap">
     <div class="shead rv">
       <span class="idx">03</span>
       <div class="body">
-        <h2>Pipeline, live</h2>
-        <p class="lede">Eleven stages from a folder of predicted structures to a ranked short list. Select a stage to
-        drive the simulation.</p>
+        <h2>Pipeline</h2>
+        <p class="lede">Eleven stages, structures to short list. Tap a stage.</p>
       </div>
     </div>
     <div class="pipe rv">
@@ -159,7 +208,7 @@
         <canvas id="pipeCanvas"></canvas>
         <div class="pipe-info">
           <div><div class="k">Function</div><div class="v" id="pFn">&mdash;</div></div>
-          <div><div class="k">Principal tools</div><div class="v" id="pTool">&mdash;</div></div>
+          <div><div class="k">Tools</div><div class="v" id="pTool">&mdash;</div></div>
           <div><div class="k">Output</div><div class="v" id="pOut">&mdash;</div></div>
         </div>
       </div>
@@ -167,15 +216,14 @@
   </div>
 </section>
 
-<!-- ====================== 04 FEATURES / SIMULATOR ====================== -->
+<!-- 04 SIMULATOR -->
 <section id="simulator">
   <div class="wrap">
     <div class="shead rv">
       <span class="idx">04</span>
       <div class="body">
-        <h2>Feature-space simulator</h2>
-        <p class="lede">Eight families, 727 features. Switch a family off and watch the discriminative power move.
-        Every number comes from the measured ablation in the thesis.</p>
+        <h2>Feature simulator</h2>
+        <p class="lede">Eight families, 727 columns. Switch one off and watch the discriminative power move.</p>
       </div>
     </div>
     <div class="sim rv">
@@ -193,327 +241,186 @@
         <p class="lab">Estimated ROC-AUC</p>
         <div class="gauge">
           <div class="big num" id="gVal">0.7541</div>
-          <div class="cap" id="gCap">8 families · 727 features</div>
+          <div class="cap" id="gCap">8 families · 727 columns</div>
         </div>
-        <div class="meter"><i id="gBar"></i><span class="ref" id="gRef" title="Full-model reference"></span></div>
+        <div class="meter"><i id="gBar"></i><span class="ref" id="gRef"></span></div>
         <div style="display:flex;justify-content:space-between"><span class="lab">0.50 random</span><span class="lab">0.80</span></div>
-        <div class="kv" style="margin-top:26px">
-          <dt>Reference</dt><dd class="num" id="gBase">0.7541 — all families, ablation model</dd>
+        <div class="kv" style="margin-top:22px">
+          <dt>Reference</dt><dd class="num" id="gBase">0.7541</dd>
           <dt>Δ vs reference</dt><dd class="num" id="gDelta">0.0000</dd>
           <dt>Columns active</dt><dd class="num" id="gFeat">727</dd>
-          <dt>SHAP mass covered</dt><dd class="num" id="gShap">100.0%</dd>
+          <dt>SHAP mass</dt><dd class="num" id="gShap">100.0%</dd>
         </div>
-        <p class="note">Single-family removals are measured. The simulator combines them additively, which is an
-        approximation &mdash; real feature interactions are not additive, and F3 and F8 overlap heavily. Read the figure
-        as direction and magnitude, not as a re-run of the experiment.<br><br>
-        Column counts here are the columns that survive into the design matrix. The eight families declare 1,277 raw
-        columns; reducing ESM-2 from 640 to 128 principal components and removing 38 near-zero-variance columns leaves
-        the 727 used for training.</p>
+        <p class="note">Measured removals, combined additively. Real interactions are not additive, so read direction
+        and magnitude, not a re-run.</p>
       </div>
     </div>
-
-    <div class="rv" style="margin-top:clamp(40px,5vw,72px)">
-      <p class="lab">Measured ablation · ROC-AUC</p>
-      <div class="scroll-x" style="margin-top:16px"><table class="tbl" id="famTbl"></table></div>
+    <div class="rv" style="margin-top:clamp(30px,4vw,56px)">
+      <p class="lab">Measured ablation &middot; ROC-AUC</p>
+      <div class="scroll-x" style="margin-top:14px"><table class="tbl" id="famTbl"></table></div>
     </div>
   </div>
 </section>
 
-<!-- ====================== 05 MODELS ====================== -->
+<!-- 05 MODELS -->
 <section id="models">
   <div class="wrap">
     <div class="shead rv">
       <span class="idx">05</span>
       <div class="body">
         <h2>Six learners, two heads</h2>
-        <p class="lede">XGBoost, LightGBM, CatBoost, random forest, extra trees and a multilayer perceptron, trained
-        inside every fold. Logistic-regression stacking and a weighted average ensemble sit on top.</p>
+        <p class="lede">Trained inside every fold. Logistic stacking and a weighted average sit on top.</p>
       </div>
     </div>
     <div class="rv"><div class="scroll-x"><table class="tbl" id="modelTbl"></table></div></div>
-    <div class="cols c3 rv" style="margin-top:clamp(30px,4vw,56px)">
-      <div class="stat"><div class="v">0.7802</div><div class="k">Stacking ROC-AUC</div>
-        <div class="d">Cluster-aware 5 × 5 folds, the primary metric.</div></div>
-      <div class="stat"><div class="v">0.5093</div><div class="k">Stacking PR-AUC</div>
-        <div class="d">Against a 0.194 base rate &mdash; the metric that matters under imbalance.</div></div>
-      <div class="stat"><div class="v">0.6558</div><div class="k">Sensitivity</div>
-        <div class="d">Stacking recovers two thirds of essential genes at its operating point; WAEM trades that for
-        0.9082 specificity.</div></div>
-    </div>
   </div>
 </section>
 
-<!-- ====================== 06 RESULTS / HONESTY ====================== -->
+<!-- 06 THE ANSWER -->
 <section id="results">
   <div class="wrap">
     <div class="shead rv">
       <span class="idx">06</span>
       <div class="body">
         <h2>The pre-registered answer</h2>
-        <p class="lede">Four nested contrasts, declared before the analysis. Wilcoxon signed-rank with Holm correction,
-        and a corrected resampled <em>t</em>-test that accounts for the dependence between repeated folds.</p>
+        <p class="lede">Four contrasts, declared before the analysis.</p>
       </div>
     </div>
-
     <div class="rv">
       <div class="call">
-        <p class="lab red">Primary contrast · D − B · structure beyond composition</p>
+        <p class="lab red">Primary &middot; D &minus; B &middot; structure beyond composition</p>
         <h3 style="margin:14px 0 12px">+0.0106 ROC-AUC, 23 of 25 folds, Holm <em>p</em> = 0.098</h3>
-        <p>The increment is consistent in direction and small in size. Under the pre-registered Wilcoxon test it is
-        significant at <em>p</em> = 0.0001; under the corrected resampled <em>t</em>-test, which is the honest test once
-        fold dependence is accounted for, it is <strong>not significant</strong>. The thesis reports it as a
-        directionally consistent but statistically unconfirmed effect. That is the result, and it is not dressed up.</p>
+        <p>Consistent in direction, small in size, and <strong>not significant</strong> under the corrected test that
+        accounts for fold dependence. Reported as it came out.</p>
       </div>
     </div>
-
-    <div class="rv" style="margin-top:clamp(28px,3.5vw,48px)">
+    <div class="rv" style="margin-top:clamp(24px,3vw,40px)">
       <div class="scroll-x"><table class="tbl" id="contrastTbl"></table></div>
-      <p class="note">Set A chain length (1) · B A plus amino-acid composition (21) · C structural descriptors only (8)
-      · D structural plus composition (28) · E D plus pocket druggability (40). The corrected <em>t</em>-test was computed
-      for the primary metric only.</p>
+      <p class="note">A chain length (1) · B plus composition (21) · C structure only (8) · D structure plus
+      composition (28) · E plus pocket druggability (40).</p>
     </div>
-
-    <div class="cols c2 rv" style="margin-top:clamp(36px,4.5vw,64px)">
-      <div>
-        <p class="lab">What held</p>
-        <h3 style="margin:12px 0 12px">Structure beats chain length</h3>
-        <p>C − A is +0.0504 ROC-AUC with Holm <em>p</em> = 0.016 under the corrected test. Geometry carries real
-        signal above the trivial length baseline. But C − B is <strong>−0.0842</strong>: structure alone is clearly
-        worse than amino-acid composition alone. Structure supplements sequence. It does not replace it.</p>
-      </div>
-      <div>
-        <p class="lab">What did not</p>
-        <h3 style="margin:12px 0 12px">The label-noise module failed validation</h3>
-        <p>A pLOF audit over loss, uncertainty and neighbour disagreement flagged 99 proteins. Withholding them lifted
-        internal ROC-AUC from 0.7613 to 0.7897 &mdash; but external validation against two independent datasets was
-        non-significant (OR 1.71, <em>p</em> = 0.123; OR 0.83, <em>p</em> = 0.843). The internal gain is therefore not
-        evidence that the flags found real label errors.</p>
-      </div>
+    <div class="cols c2 rv" style="margin-top:clamp(28px,3.5vw,48px)">
+      <div><p class="lab">Held</p><h3 style="margin:10px 0 8px">Structure beats chain length</h3>
+        <p>C &minus; A is +0.0504, <em>p</em> = 0.016. But C &minus; B is &minus;0.0842: structure alone is worse than
+        composition alone. It supplements sequence, it does not replace it.</p></div>
+      <div><p class="lab">Failed</p><h3 style="margin:10px 0 8px">The label-noise module</h3>
+        <p>99 proteins flagged; withholding them lifted internal ROC-AUC to 0.7897. External validation was
+        non-significant on both reference datasets, so the gain is not evidence of real label errors.</p></div>
     </div>
-
-    <div class="rv" style="margin-top:1px">
-      <div class="cols c2">
-        <div><p class="lab">Label-noise external validation</p>
-          <div class="scroll-x" style="margin-top:14px"><table class="tbl" id="noiseTbl"></table></div></div>
-        <div><p class="lab">Withholding the flagged subset</p>
-          <div class="scroll-x" style="margin-top:14px"><table class="tbl" id="withheldTbl"></table></div></div>
-      </div>
+    <div class="cols c2 rv" style="margin-top:1px">
+      <div><p class="lab">Label-noise external validation</p>
+        <div class="scroll-x" style="margin-top:12px"><table class="tbl" id="noiseTbl"></table></div></div>
+      <div><p class="lab">Withholding the flagged subset</p>
+        <div class="scroll-x" style="margin-top:12px"><table class="tbl" id="withheldTbl"></table></div></div>
     </div>
   </div>
 </section>
 
-<!-- ====================== 07 RANKING ====================== -->
+<!-- 07 RANKING -->
 <section id="ranking">
   <div class="wrap">
     <div class="shead rv">
       <span class="idx">07</span>
       <div class="body">
         <h2>The ranked short list</h2>
-        <p class="lede">The most usable output is not an AUC. It is an ordering of 3,991 proteins in which the top fifty
-        are enriched 4.1-fold for essentiality. Hover a point.</p>
+        <p class="lede">3,991 proteins. The top fifty are enriched 4.1-fold. Drag to rotate, hover a point.</p>
       </div>
     </div>
-
     <div class="rankwrap rv">
       <canvas id="rankCanvas"></canvas>
-      <div class="rank-hud" id="rankHud">3,991 proteins · score descending</div>
+      <div class="rank-hud" id="rankHud"></div>
       <div class="rank-tip" id="rankTip"></div>
       <div class="rank-legend">
         <span><i style="background:#D71921"></i>Known drug target</span>
-        <span><i style="background:#0D0D0D"></i>Top 50 predicted</span>
-        <span><i style="background:#95958F"></i>Labelled cohort</span>
+        <span><i style="background:#0D0D0D"></i>Top 50</span>
+        <span><i style="background:#95958F"></i>Labelled</span>
         <span><i style="background:#C9C9C3"></i>Unlabelled</span>
       </div>
     </div>
-
-    <div class="cols c2 rv" style="margin-top:clamp(32px,4vw,56px)">
-      <div>
-        <p class="lab">Top predictions · of 3,991</p>
-        <div class="scroll-x" style="margin-top:14px"><table class="tbl" id="topTbl"></table></div>
-      </div>
-      <div>
-        <p class="lab">Precision at k</p>
-        <div class="scroll-x" style="margin-top:14px"><table class="tbl" id="precTbl"></table></div>
-        <p class="note" style="margin-top:18px">Precision 0.80 in the top fifty against a 0.194 base rate is a 4.1-fold
-        enrichment. Enrichment is a property of the rank order. It is a claim about where to look first, not a measured
-        reduction in wet-lab cost.</p>
-      </div>
+    <div class="cols c2 rv" style="margin-top:clamp(26px,3.4vw,48px)">
+      <div><p class="lab">Top predictions</p>
+        <div class="scroll-x" style="margin-top:12px"><table class="tbl" id="topTbl"></table></div></div>
+      <div><p class="lab">Precision at k</p>
+        <div class="scroll-x" style="margin-top:12px"><table class="tbl" id="precTbl"></table></div></div>
     </div>
-
-    <div class="rv" style="margin-top:clamp(36px,4.5vw,64px)">
-      <p class="lab">Sanity check · where known anti-tubercular drug targets land</p>
-      <h3 style="margin:14px 0 14px;max-width:46ch">Direct targets rank high. Prodrug activators do not &mdash; and
+    <div class="rv" style="margin-top:clamp(28px,3.5vw,52px)">
+      <p class="lab">Sanity check</p>
+      <h3 style="margin:12px 0 12px;max-width:44ch">Direct targets rank high. Prodrug activators do not &mdash; and
       should not.</h3>
-      <p style="margin-bottom:22px">Rifampicin's target <em>rpoB</em> sits at rank 8, the fluoroquinolone target
-      <em>gyrB</em> at 15, and the ethambutol target <em>embA</em> at rank 4 despite carrying no training label.
-      Isoniazid's <em>inhA</em> sits at 1,873 and pyrazinamide's <em>pncA</em> at 1,741, because those genes are
-      prodrug-activating enzymes whose loss confers resistance rather than death. A model that ranked them high would
-      be wrong.</p>
+      <p style="margin-bottom:18px"><em>rpoB</em> sits at 8, <em>gyrB</em> at 15, <em>embA</em> at 4 with no training
+      label. <em>inhA</em> at 1,873 and <em>pncA</em> at 1,741, because losing those causes resistance, not death.</p>
       <div class="scroll-x"><table class="tbl" id="drugTbl"></table></div>
     </div>
   </div>
 </section>
 
-<!-- ====================== 08 DOCKING SIMULATION ====================== -->
-<section id="dock">
+<!-- 08 REPLICATION AND BASELINE -->
+<section id="replication">
   <div class="wrap">
     <div class="shead rv">
       <span class="idx">08</span>
       <div class="body">
-        <h2>Scientific research, in motion</h2>
-        <p class="lede">Ranking a protein highly is only half the question. The other half is whether it has a cavity a
-        molecule can occupy. Pick a target and watch a ligand find its pocket &mdash; the pocket geometry here scales
-        with the fpocket druggability score the framework actually computed.</p>
-      </div>
-    </div>
-
-    <div class="dock rv">
-      <div class="dock-stage">
-        <canvas id="dockCanvas"></canvas>
-        <div class="dock-hud">
-          <div class="t">Target protein</div>
-          <div class="g" id="dkGene">rpoB</div>
-          <div class="rv" id="dkRv">Rv0667 &middot; rifampicin</div>
-        </div>
-        <div class="dock-state">
-          <span id="dkPhase">Approach</span>
-          <span>Pocket occupancy <b id="dkOcc">0%</b></span>
-          <span>Drag to rotate</span>
-        </div>
-      </div>
-
-      <div class="dock-side">
-        <p class="lab">Select a target</p>
-        <div class="dock-pick" id="dkPick"></div>
-        <div class="dock-read">
-          <div class="row"><span class="k">Rank of 3,991</span><span class="v" id="dkRank">8</span></div>
-          <div class="row"><span class="k">Essentiality score</span><span class="v" id="dkScore">0.9885</span></div>
-          <div class="row">
-            <span class="k">Pocket druggability</span><span class="v acc" id="dkDrug">0.279</span>
-          </div>
-          <div class="dbar"><i id="dkDrugBar" style="width:27.9%"></i></div>
-          <div class="row"><span class="k">Training label</span><span class="v" id="dkLabel">Essential</span></div>
-        </div>
-        <p class="note" style="margin-top:20px">The rank, score, druggability and label are measured values from the
-        framework. The surface, the cavity and the ligand are a procedural illustration of what a druggability score
-        describes &mdash; this is not a docking calculation, and no binding affinity is being predicted.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ====================== 09 REPLICATION ====================== -->
-<section id="replication">
-  <div class="wrap">
-    <div class="shead rv">
-      <span class="idx">09</span>
-      <div class="body">
         <h2>Does it travel?</h2>
-        <p class="lede">The identical protocol was re-run on <em>Pseudomonas aeruginosa</em> PA1 with essentiality calls
-        from Lee et&nbsp;al. (2015). Different organism, different prevalence, same direction.</p>
+        <p class="lede">Same protocol, second organism. Stronger there, and significant where TB was not.</p>
       </div>
     </div>
     <div class="cols c2 rv">
-      <div>
-        <div class="scroll-x"><table class="tbl" id="crossTbl"></table></div>
-      </div>
-      <div>
-        <div class="call soft">
-          <h3>Stronger in the second organism</h3>
-          <p>In <em>P. aeruginosa</em> the structural increment is +0.0145, positive in 23 of 25 folds, and Holm
-          <em>p</em> = 0.022 under the corrected test &mdash; significant where the TB contrast was not. Structure alone
-          minus composition is −0.1482, more negative than TB's −0.0842. The pattern is consistent: structure
-          supplements sequence in both organisms, and does not stand alone in either.</p>
-        </div>
-        <div class="cols c2" style="margin-top:28px;border:1px solid var(--line)">
-          <div class="stat"><div class="v">+0.0106</div><div class="k">M. tuberculosis</div></div>
-          <div class="stat"><div class="v">+0.0145</div><div class="k">P. aeruginosa</div></div>
-        </div>
-      </div>
+      <div><p class="lab"><em>P. aeruginosa</em> PA1 replication</p>
+        <div class="scroll-x" style="margin-top:12px"><table class="tbl" id="crossTbl"></table></div></div>
+      <div><p class="lab">Against the previous model</p>
+        <div class="scroll-x" style="margin-top:12px"><table class="tbl" id="baseTbl"></table></div></div>
     </div>
-  </div>
-</section>
-
-<!-- ====================== 10 BASELINE ====================== -->
-<section id="baseline">
-  <div class="wrap">
-    <div class="shead rv">
-      <span class="idx">10</span>
-      <div class="body">
-        <h2>Against the previous model</h2>
-        <p class="lede">The same data, the same labels, the earlier sequence-only framework.</p>
-      </div>
-    </div>
-    <div class="rv"><div class="scroll-x"><table class="tbl" id="baseTbl"></table></div></div>
-    <div class="rv" style="margin-top:clamp(36px,4.5vw,64px)">
-      <p class="lab">Against the published literature</p>
-      <div class="scroll-x" style="margin-top:16px"><table class="tbl" id="litTbl">
-        <thead><tr><th>Study</th><th>Organism scope</th><th>Feature basis</th><th>Reported AUC</th><th>Homology control</th></tr></thead>
+    <div class="rv" style="margin-top:clamp(28px,3.5vw,52px)">
+      <p class="lab">Against the literature</p>
+      <div class="scroll-x" style="margin-top:14px"><table class="tbl">
+        <thead><tr><th>Study</th><th>Scope</th><th>Features</th><th>AUC</th><th>Homology control</th></tr></thead>
         <tbody>
-          <tr><td>Das &amp; Sarkar</td><td><em>M. tuberculosis</em>, 20 strains</td><td>14 genome-sequence features</td><td class="n">0.98</td><td><span class="pill nu">Not reported</span></td></tr>
-          <tr><td>Liu et al. (2017)</td><td>31 bacterial species</td><td>Sequence-based features</td><td class="n">0.75–0.90</td><td><span class="pill nu">Not reported</span></td></tr>
-          <tr><td>Hua et al. (2016)</td><td>Multiple bacteria</td><td>Homology mapping and ML</td><td class="n">≥ 0.90</td><td><span class="pill no">Used as a feature</span></td></tr>
-          <tr><td>Rout et al.</td><td>Multiple bacteria</td><td>Quantitative sequence descriptors</td><td class="n">0.83</td><td><span class="pill nu">Not reported</span></td></tr>
-          <tr><td>Previous model (this data)</td><td><em>M. tuberculosis</em> H37Rv</td><td>2 families, 28 features</td><td class="n">0.7367</td><td><span class="pill no">Not applied</span></td></tr>
-          <tr class="hl"><td><strong>StructTB-Ens</strong></td><td><em>M. tuberculosis</em> H37Rv</td><td>8 families, 727 features</td><td class="n">0.7802</td><td><span class="pill ok">CD-HIT 40%, cost 0.0034</span></td></tr>
+          <tr><td>Das &amp; Sarkar</td><td>TB, 20 strains</td><td>14 genome features</td><td class="n">0.98</td><td><span class="pill nu">Not reported</span></td></tr>
+          <tr><td>Liu et al. (2017)</td><td>31 species</td><td>Sequence</td><td class="n">0.75–0.90</td><td><span class="pill nu">Not reported</span></td></tr>
+          <tr><td>Hua et al. (2016)</td><td>Multiple</td><td>Homology mapping</td><td class="n">≥ 0.90</td><td><span class="pill no">Used as a feature</span></td></tr>
+          <tr><td>Rout et al.</td><td>Multiple</td><td>QSD</td><td class="n">0.83</td><td><span class="pill nu">Not reported</span></td></tr>
+          <tr><td>Previous model</td><td>TB H37Rv</td><td>2 families, 28</td><td class="n">0.7367</td><td><span class="pill no">Not applied</span></td></tr>
+          <tr class="hl"><td><strong>StructTB-Ens</strong></td><td>TB H37Rv</td><td>8 families, 727</td><td class="n">0.7802</td><td><span class="pill ok">CD-HIT 40%</span></td></tr>
         </tbody>
       </table></div>
-      <p class="note">The higher figures in this table were obtained without homology control. Near-duplicate proteins
-      split across training and test inflate cross-validated AUC, so those numbers are not comparable with a
-      cluster-aware one. This is the single most important caveat in the comparison, and it runs against the proposed
-      model, not for it.</p>
+      <p class="note">The higher figures were obtained without homology control, which inflates cross-validated AUC.
+      They are not comparable with a cluster-aware one. This runs against the proposed model, not for it.</p>
     </div>
   </div>
 </section>
 
-<!-- ====================== 11 LIMITS ====================== -->
+<!-- 09 LIMITS -->
 <section id="limits">
   <div class="wrap">
     <div class="shead rv">
-      <span class="idx">11</span>
-      <div class="body">
-        <h2>What this does not show</h2>
-        <p class="lede">Stated plainly, because a result is only usable if its boundary is known.</p>
-      </div>
+      <span class="idx">09</span>
+      <div class="body"><h2>What this does not show</h2></div>
     </div>
-    <div class="cols c2 rv">
-      <div><h4 style="color:var(--accent);font-family:var(--mono);font-size:10px;letter-spacing:.16em">01 — STATISTICS</h4>
-        <h3 style="margin:12px 0 10px">The headline effect is unconfirmed</h3>
-        <p>The primary structural increment does not clear the corrected significance threshold. Direction is consistent
-        across 23 of 25 folds and replicates in a second organism, but the TB contrast itself remains
-        <em>p</em> = 0.098.</p></div>
-      <div><h4 style="color:var(--accent);font-family:var(--mono);font-size:10px;letter-spacing:.16em">02 — LABELS</h4>
-        <h3 style="margin:12px 0 10px">One label source, one condition</h3>
-        <p>Essentiality is defined by a single transposon screen under standard laboratory growth. Conditional
-        essentiality, in a macrophage or under drug pressure, is a different question with different answers.</p></div>
-      <div><h4 style="color:var(--accent);font-family:var(--mono);font-size:10px;letter-spacing:.16em">03 — STRUCTURES</h4>
-        <h3 style="margin:12px 0 10px">Predicted, not solved</h3>
-        <p>Every coordinate came from AlphaFold2. Low-pLDDT regions, disordered segments and the 19 proteins with no
-        usable chain carry their uncertainty into the features. No experimental structure was used.</p></div>
-      <div><h4 style="color:var(--accent);font-family:var(--mono);font-size:10px;letter-spacing:.16em">04 — VALIDATION</h4>
-        <h3 style="margin:12px 0 10px">No wet-lab confirmation</h3>
-        <p>The ranked list has not been tested at the bench. Enrichment is computed against existing labels. The top
-        unlabelled predictions are hypotheses awaiting a knockdown experiment, not findings.</p></div>
+    <div class="cols c4 rv">
+      <div><p class="lab red">01 Statistics</p><h4 style="margin:10px 0 8px">Unconfirmed</h4>
+        <p style="font-size:13px">The primary increment does not clear the corrected threshold.</p></div>
+      <div><p class="lab red">02 Labels</p><h4 style="margin:10px 0 8px">One condition</h4>
+        <p style="font-size:13px">A single transposon screen under standard growth. Not the host, not under drug.</p></div>
+      <div><p class="lab red">03 Structures</p><h4 style="margin:10px 0 8px">Predicted</h4>
+        <p style="font-size:13px">Every coordinate is AlphaFold's. Low-confidence regions carry that uncertainty in.</p></div>
+      <div><p class="lab red">04 Validation</p><h4 style="margin:10px 0 8px">No bench test</h4>
+        <p style="font-size:13px">Nothing here has been knocked down in a lab. The top entries are hypotheses.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ====================== FUTURE TEASER ====================== -->
-<section id="next" style="padding-bottom:clamp(50px,7vw,100px)">
+<!-- FUTURE TEASER -->
+<section id="next" style="padding-bottom:clamp(44px,6vw,90px)">
   <div class="wrap">
-    <div class="rv" style="border:1px solid var(--ink);background:var(--surface);padding:clamp(26px,4vw,56px);position:relative;overflow:hidden">
-      <canvas id="teaseCanvas" style="position:absolute;inset:0;width:100%;height:100%;opacity:.5" aria-hidden="true"></canvas>
+    <div class="rv" style="border:1px solid var(--ink);background:var(--surface);padding:clamp(22px,3.4vw,48px);position:relative;overflow:hidden">
+      <div class="struct-mini" id="teaseStruct" aria-hidden="true"
+        style="position:absolute;inset:0;opacity:.3"></div>
       <div style="position:relative;z-index:1">
-        <p class="lab red">Where this goes next</p>
-        <h2 style="margin:18px 0 18px;max-width:20ch">From one organism to a general structural prior.</h2>
-        <p class="lede" style="margin-bottom:30px">Conditional essentiality. Multi-organism transfer. Structure-aware
-        models that reason over geometry rather than summarising it. The acceleration that protein language models and
-        structure prediction are handing to biology &mdash; and what it means for a patient with drug-resistant
-        tuberculosis.</p>
+        <p class="lab red">Next</p>
+        <h2 style="margin:14px 0 16px;max-width:18ch">From one organism to a general structural prior.</h2>
         <a class="fx" href="future.html" style="padding:11px 18px 11px 13px">
           <span class="fx-dot" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="fx-t">Open the future page</span>
-          <span class="fx-ar" aria-hidden="true">&rarr;</span>
+          <span class="fx-t">Open the future page</span><span class="fx-ar" aria-hidden="true">&rarr;</span>
         </a>
       </div>
     </div>
@@ -525,41 +432,27 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div>
-        <h4>Cite this work</h4>
-        <div class="cite" id="citeBox"></div>
-      </div>
-      <div>
-        <h4>Data and structures</h4>
-        <a href="https://alphafold.ebi.ac.uk/download" target="_blank" rel="noopener">AlphaFold DB downloads&nbsp;&nearr;</a>
-        <a href="https://ftp.ebi.ac.uk/pub/databases/alphafold/latest/UP000001584_83332_MYCTU_v6.tar" target="_blank" rel="noopener">H37Rv proteome archive&nbsp;&nearr;</a>
-        <a href="https://mycobrowser.epfl.ch/" target="_blank" rel="noopener">Mycobrowser&nbsp;&nearr;</a>
+      <div><h4>Cite</h4><div class="cite" id="citeBox"></div></div>
+      <div><h4>Data</h4>
+        <a href="https://alphafold.ebi.ac.uk/download" target="_blank" rel="noopener">AlphaFold DB&nbsp;&nearr;</a>
         <a href="https://www.uniprot.org/proteomes/UP000001584" target="_blank" rel="noopener">UniProt UP000001584&nbsp;&nearr;</a>
+        <a href="https://mycobrowser.epfl.ch/" target="_blank" rel="noopener">Mycobrowser&nbsp;&nearr;</a>
+        <a href="https://3dmol.csb.pitt.edu/" target="_blank" rel="noopener">3Dmol.js&nbsp;&nearr;</a>
       </div>
-      <div>
-        <h4>Navigate</h4>
-        <a href="#pipeline">Pipeline</a>
-        <a href="#simulator">Simulator</a>
-        <a href="#results">Results</a>
-        <a href="#ranking">Ranking</a>
-        <a href="#dock">Docking</a>
+      <div><h4>Go to</h4>
+        <a href="#explore">Explore</a><a href="#simulator">Simulator</a><a href="#ranking">Ranking</a>
         <a href="future.html" style="color:var(--accent)">Future&nbsp;&rarr;</a>
       </div>
     </div>
     <div class="fbot">
-      <span>StructTB-Ens · Department of Software Engineering · Daffodil International University</span>
+      <span>Department of Software Engineering · Daffodil International University</span>
       <span>Tashpia Afroz Nijhum · December 2026</span>
     </div>
   </div>
 </footer>
 
-<script type="importmap">
-{"imports":{"three":"./js/vendor/three.module.min.js"}}
-</script>
 <script type="module" src="js/core.js"></script>
-<script type="module" src="js/protein.js"></script>
+<script type="module" src="js/boot.js"></script>
 <script type="module" src="js/pipeline.js"></script>
-<script type="module" src="js/rank.js"></script>
-<script type="module" src="js/dock.js"></script>
 </body>
 </html>

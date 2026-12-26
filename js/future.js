@@ -2,6 +2,10 @@
    future.js — timeline, impact grid, scaling chart, capability stack
    ============================================================ */
 import { DATA } from './data.js';
+import { mountDisplay } from './viewer.js';
+
+/* a real structure in the hero — pnp, the highest-scoring protein */
+mountDisplay(document.getElementById('futureStruct'), 'pnp', { kind: 'cartoon', mode: 'confidence' });
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -25,61 +29,60 @@ $$('.rv').forEach(el => io.observe(el));
    ============================================================ */
 const PHASES = [
   {
-    when: '2024 — Nov 2026', st: 'Complete', p: 1,
-    h: 'Framework built, measured and written',
-    b: 'Eight feature families over 3,991 AlphaFold2 structures. CD-HIT homology control at three identity thresholds. '
-     + 'Six base learners, two ensemble heads, 5 × 5 cluster-aware folds. Pre-registered contrasts with Holm correction '
-     + 'and a corrected resampled t-test. 19 result tables, 14 primary figures, 24 supplementary figures.',
-    tags: ['AlphaFold2', 'ESM-2', 'CD-HIT 40%', 'StratifiedGroupKFold', 'SHAP']
+    when: 'Where it started', st: 'Settled', p: 1,
+    h: 'Essentiality from sequence alone',
+    b: 'For twenty years, predicting which genes a bacterium cannot lose meant counting amino acids, codons and '
+     + 'GC content. It worked, and it stopped improving. Reported accuracies climbed mostly because near-identical '
+     + 'proteins were being split across training and test sets.',
+    tags: ['Composition', 'Codon usage', 'Homology leakage']
   },
   {
-    when: 'Oct — Nov 2026', st: 'Complete', p: 1,
-    h: 'Cross-species replication in <em>P. aeruginosa</em>',
-    b: 'The identical protocol re-run on 5,555 predicted structures with essentiality calls from Lee et al. (2015). '
-     + 'Structural increment +0.0145, positive in 23 of 25 folds, Holm p = 0.022 under the corrected test — significant '
-     + 'where the TB contrast was not. Different organism, different prevalence, same direction.',
-    tags: ['5,555 structures', '+0.0145', 'p = 0.022']
+    when: 'What changed', st: 'Settled', p: 1,
+    h: 'Structure became free',
+    b: 'AlphaFold put a predicted fold on essentially every protein in every sequenced organism. Overnight, the '
+     + 'question stopped being whether you could get a structure and became whether the structure tells you anything '
+     + 'the sequence did not already say.',
+    tags: ['AlphaFold DB', 'Proteome scale', 'Predicted, not solved']
   },
   {
-    when: 'Dec 2026 — Q1 2027', st: 'In progress', p: .42, live: true,
-    h: 'Submission and peer review',
-    b: 'Thesis submitted and defended at Daffodil International University. The paper is being prepared around what is '
-     + 'defensible: the measured cost of homology control, the dominance of ESM-2 over hand-designed descriptors, the '
-     + 'label-noise module that failed external validation, and the cross-species replication — not around a '
-     + 'non-significant headline.',
-    tags: ['Manuscript', 'Reviewer response', 'Reproducibility package']
+    when: 'Now', st: 'Open question', p: .45, live: true,
+    h: 'Does geometry add signal, once nothing leaks?',
+    b: 'Measured honestly, the answer so far is: a little. +0.0106 ROC-AUC in M. tuberculosis, not significant under '
+     + 'a corrected test; +0.0145 in P. aeruginosa, significant. Structure supplements sequence and does not replace '
+     + 'it. The field needs more organisms measured this way before the question is closed either way.',
+    tags: ['Cluster-aware folds', 'Pre-registered contrasts', 'Published nulls']
   },
   {
-    when: '2027', st: 'Queued', p: .12,
-    h: 'Conditional essentiality',
-    b: 'Replace the single standard-growth label set with condition-specific screens — macrophage infection, hypoxia, '
-     + 'nutrient starvation, drug pressure — framed as a multi-task problem. The clinically interesting genes are the '
-     + 'ones that are essential only in the host, and the present label source cannot see them.',
-    tags: ['Multi-task labels', 'Macrophage screens', 'Persister genes']
-  },
-  {
-    when: '2027 — 2028', st: 'Planned', p: .04,
-    h: 'Geometry read, not summarised',
-    b: 'A graph neural network over residue contact maps, or an SE(3)-equivariant encoder, in place of 32 global '
-     + 'descriptors. If structure carries more than +0.0106, this is the architecture that should find it. If it does '
-     + 'not, that is itself a finding worth reporting.',
+    when: 'Next', st: 'In reach', p: .15,
+    h: 'Read the fold instead of summarising it',
+    b: 'Thirty-two global descriptors throw away almost everything a structure contains. Graph networks over residue '
+     + 'contact maps and equivariant encoders read the geometry itself. If the structural signal is larger than a '
+     + 'hundredth of an AUC, that is where it will show up.',
     tags: ['Contact graphs', 'Equivariant encoders', 'Pocket sub-graphs']
   },
   {
-    when: '2028 — 2029', st: 'Planned', p: 0,
-    h: 'Leave-one-organism-out transfer',
-    b: 'Ten or more bacterial species with published essentiality screens, trained jointly and evaluated on a held-out '
-     + 'organism. The target is a transferable structural prior that can rank a proteome for a pathogen that has never '
-     + 'had a transposon screen — which is most of them.',
-    tags: ['10+ species', 'Held-out organism', 'Prevalence calibration']
+    when: 'Next', st: 'In reach', p: .08,
+    h: 'Essential when, not just essential',
+    b: 'A gene essential in a flask and a gene essential inside a human macrophage are different lists, and only the '
+     + 'second matters clinically. Condition-specific screens — hypoxia, starvation, drug pressure, persistence — turn '
+     + 'one label into many, and the interesting targets live in the difference.',
+    tags: ['Macrophage', 'Hypoxia', 'Persisters', 'Under drug']
   },
   {
-    when: '2029 — 2031', st: 'Horizon', p: 0,
-    h: 'Bench validation and feedback',
-    b: 'CRISPRi knockdown of the highest-ranked unlabelled predictions, growth-defect quantification against the '
-     + 'predicted score, and publication of the misses alongside the hits. Confirmed calls return to the label set and '
-     + 'the loop closes.',
-    tags: ['CRISPRi', 'Negative results', 'Label feedback']
+    when: 'The goal', st: 'Further out', p: 0,
+    h: 'Rank a pathogen nobody has screened',
+    b: 'Most dangerous bacteria have never had a transposon screen, because each one costs months. A structural prior '
+     + 'trained across many organisms and tested on a held-out one would give a first ranked target list for any '
+     + 'pathogen with a sequenced genome — which is all of them.',
+    tags: ['Leave-one-organism-out', 'No screen required', 'Any pathogen']
+  },
+  {
+    when: 'The test', st: 'Further out', p: 0,
+    h: 'The bench decides',
+    b: 'Every computational ranking is a hypothesis until something is knocked down and fails to grow. CRISPRi on the '
+     + 'top unlabelled predictions, misses published alongside hits, and confirmed calls fed back into the label set. '
+     + 'That loop is what turns a model into knowledge.',
+    tags: ['CRISPRi', 'Negative results published', 'Label feedback']
   }
 ];
 

@@ -1014,5 +1014,106 @@
       "pocket": 0.971,
       "label": "Non-essential"
     }
+  ],
+  "structures": [
+    {
+      "g": "pnp",
+      "acc": "P9WI57",
+      "rv": "Rv2783c",
+      "res": 752,
+      "plddt": 90.7,
+      "rank": 1,
+      "score": 0.9968,
+      "pocket": 0.345,
+      "label": "Top prediction",
+      "drug": "\u2014",
+      "note": "Highest-scoring protein in the proteome. Degrades RNA."
+    },
+    {
+      "g": "embA",
+      "acc": "P9WNL9",
+      "rv": "Rv3794",
+      "res": 1094,
+      "plddt": 95.3,
+      "rank": 4,
+      "score": 0.9956,
+      "pocket": 0.77,
+      "label": "Unlabelled",
+      "drug": "Ethambutol",
+      "note": "Carries no training label, yet ranks 4th. The drug that hits it already exists."
+    },
+    {
+      "g": "rpoB",
+      "acc": "P9WGY9",
+      "rv": "Rv0667",
+      "res": 1178,
+      "plddt": 91.1,
+      "rank": 8,
+      "score": 0.9885,
+      "pocket": 0.279,
+      "label": "Essential",
+      "drug": "Rifampicin",
+      "note": "The first-line drug target. Ranked 8th of 3,991.",
+      "cx": {
+        "pdb": "5UHC",
+        "chain": "C",
+        "lig": "RFP",
+        "ligName": "Rifampicin",
+        "note": "Rifampicin sitting in the \u03b2-subunit channel. Resistance mutations cluster right here."
+      }
+    },
+    {
+      "g": "gyrB",
+      "acc": "P9WG45",
+      "rv": "Rv0005",
+      "res": 675,
+      "plddt": 89.0,
+      "rank": 15,
+      "score": 0.9825,
+      "pocket": 0.535,
+      "label": "Essential",
+      "drug": "Fluoroquinolones",
+      "note": "DNA gyrase. Second-line drug target, ranked 15th."
+    },
+    {
+      "g": "dprE1",
+      "acc": "P9WJF1",
+      "rv": "Rv3790",
+      "res": 461,
+      "plddt": 94.8,
+      "rank": 1244,
+      "score": 0.4613,
+      "pocket": 0.999,
+      "label": "Essential",
+      "drug": "Benzothiazinones",
+      "note": "Best pocket in the proteome \u2014 and the model still ranks it 1,244th. A miss.",
+      "cx": {
+        "pdb": "4NCR",
+        "chain": "A",
+        "lig": "26J",
+        "ligName": "PBTZ169",
+        "note": "A benzothiazinone covalently bound beside the FAD cofactor."
+      }
+    },
+    {
+      "g": "inhA",
+      "acc": "P9WGR1",
+      "rv": "Rv1484",
+      "res": 269,
+      "plddt": 94.2,
+      "rank": 1873,
+      "score": 0.3445,
+      "pocket": 0.971,
+      "label": "Non-essential",
+      "drug": "Isoniazid",
+      "note": "Ranked low on purpose: losing it causes resistance, not death.",
+      "cx": {
+        "pdb": "1ZID",
+        "chain": "A",
+        "lig": "ZID",
+        "ligName": "Isoniazid\u2013NAD adduct",
+        "note": "Isoniazid after KatG activates it, locked onto NAD. The drug only works once the bacterium switches it on."
+      }
+    }
   ]
 }
